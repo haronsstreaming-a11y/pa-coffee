@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PA Coffee | Premium Ethiopian Highlands Coffee</title>
+    <!-- Google Fonts: Inter for clean modern text, Playfair Display for luxury serif accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cream: #FDFBF7;
+            --coffee-dark: #1C1512;
+            --coffee-medium: #3D302A;
+            --black: #0A0A0A;
+            --gold: #D4AF37;
+            --gold-hover: #AA882C;
+            --white: #FFFFFF;
+            --gray-light: #F4F1EA;
+            --gray-text: #8E8E93;
+            
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Base Reset & Smooth Scroll */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--cream);
+            color: var(--coffee-dark);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 160px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Typography styling */
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: 300;
+            color: var(--coffee-medium);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--coffee-dark);
+            color: var(--cream);
+            border: 1px solid var(--coffee-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--coffee-dark);
+            border: 1px solid rgba(28, 21, 18, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--coffee-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Scroll Animation Triggers */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(28, 21, 18, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--coffee-dark);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--coffee-dark);
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.4), rgba(10, 10, 10, 0.5)), 
+                        url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            color: var(--white);
+            padding-top: 80px;
+            max-width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 24px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .hero-buttons .btn-primary {
+            background-color: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+
+        .hero-buttons .btn-primary:hover {
+            background-color: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+        }
+
+        .hero-buttons .btn-secondary {
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-buttons .btn-secondary:hover {
+            border-color: var(--white);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* About Section */
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 600px;
+            background: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+            border-radius: 4px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .section-tag {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 32px;
+            color: var(--coffee-dark);
+        }
+
+        .about-text p {
+            margin-bottom: 24px;
+        }
+
+        /* Featured Products */
+        #products {
+            background-color: var(--gray-light);
+            max-width: 100%;
+        }
+
+        .section-header-center {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 0px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 80px rgba(28, 21, 18, 0.06);
+        }
+
+        .product-image {
+            height: 380px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: var(--transition);
+            background-color: #EFEFEF;
+        }
+
+        .p1 { background-image: url('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=800&auto=format&fit=crop'); }
+        .p2 { background-image: url('https://images.unsplash.com/photo-1587049016473-b1ac91af347e?q=80&w=800&auto=format&fit=crop'); }
+        .p3 { background-image: url('https://images.unsplash.com/photo-1606791422814-b32c705e3e2f?q=80&w=800&auto=format&fit=crop'); }
+
+        .product-info {
+            padding: 32px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--coffee-dark);
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--coffee-medium);
+            margin-bottom: 24px;
+        }
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .feature-card {
+            padding: 40px 24px;
+            border-left: 1px solid rgba(28, 21, 18, 0.1);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-left-color: var(--gold);
+            background-color: rgba(212, 175, 55, 0.02);
+        }
+
+        .feature-icon {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: var(--coffee-dark);
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            color: var(--gray-text);
+        }
+
+        /* Coffee Journey */
+        #journey {
+            background-color: var(--coffee-dark);
+            color: var(--cream);
+            max-width: 100%;
+        }
+
+        #journey .section-title {
+            color: var(--cream);
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            background-color: rgba(253, 251, 247, 0.1);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-content {
+            padding: 40px 0;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            grid-column: 2;
+        }
+
+        .timeline-item:nth-child(even) .timeline-img {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .timeline-number {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .timeline-img {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 2px;
+        }
+
+        .j1 { background-image: url('https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?q=80&w=800'); }
+        .j2 { background-image: url('https://images.unsplash.com/photo-1611162458324-aae1eb41d722?q=80&w=800'); }
+        .j3 { background-image: url('https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800'); }
+
+        /* Testimonials */
+        #testimonials {
+            background-color: var(--cream);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 48px;
+            border: 1px solid rgba(0,0,0,0.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.15;
+            position: absolute;
+            top: 20px;
+            left: 32px;
+        }
+
+        .testimonial-text {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.15rem;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        #contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-item {
+            margin-bottom: 32px;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .contact-value {
+            font-size: 1.3rem;
+            color: var(--coffee-dark);
+            text-decoration: none;
+            font-family: var(--font-serif);
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            margin-top: 20px;
+            align-self: flex-start;
+        }
+        .whatsapp-btn:hover {
+            background-color: #20BA5A;
+            color: white;
+            border-color: #20BA5A;
+        }
+
+        .contact-form-container {
+            background-color: var(--gray-light);
+            padding: 48px;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            background: var(--white);
+            border: 1px solid rgba(0,0,0,0.08);
+            outline: none;
+            font-family: var(--font-sans);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--coffee-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 80px 24px 40px 24px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            color: var(--white);
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-logo span { color: var(--gold); }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            section { padding: 100px 24px; }
+            #about, #contact { grid-template-columns: 1fr; gap: 40px; }
+            .product-grid, .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .timeline::before { left: 24px; }
+            .timeline-item { grid-template-columns: 1fr; gap: 24px; margin-bottom: 60px; }
+            .timeline-item:nth-child(even) .timeline-content { grid-column: 1; }
+            .timeline-item:nth-child(even) .timeline-img { grid-column: 1; }
+            .timeline-content { padding: 0 0 0 48px; }
+            .timeline-img { height: 280px; left: 48px; position: relative; width: calc(100% - 48px); }
+            .timeline-number { font-size: 2.5rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .product-grid, .testimonial-grid, .features-grid, .footer-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; gap: 12px; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">PA<span>.</span>COFFEE</a>
+            <ul class="nav-links">
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#products">Collection</a></li>
+                <li><a href="#why-us">Craftsmanship</a></li>
+                <li><a href="#journey">The Journey</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>From Ethiopia's Highlands<br>to Your Cup</h1>
+            <p>Experience authentic Ethiopian coffee crafted with passion, generational tradition, and modern precision.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">Shop Now</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Us Section -->
+    <section id="about" class="reveal">
+        <div class="about-image"></div>
+        <div class="about-text">
+            <span class="section-tag">The Birthplace of Coffee</span>
+            <h2 class="section-title">A Heritage Rooted in the Ancient Highlands</h2>
+            <p>Ethiopia is globally celebrated as the historical birthplace of Arabica coffee. At PA Coffee, we preserve this profound heritage. Our micro-lot cherries are meticulously grown at elevations exceeding 2,000 meters above sea level, nurtured by volcanic soils and rich canopy shade.</p>
+            <p>Every single bean tells a story of ritual, community, and an uncompromised devotion to quality passed down through generations.</p>
+            <a href="#journey" class="btn btn-secondary" style="margin-top: 16px;">Explore the Origins</a>
+        </div>
+    </section>
+
+    <!-- 3. Featured Products Section -->
+    <section id="products">
+        <div class="section-header-center reveal">
+            <span class="section-tag">Curated Reserves</span>
+            <h2 class="section-title">The Highland Collection</h2>
+            <p>Sought-after profiles and meticulously roasted single-origin micro-lots, delivered raw or fresh-roasted to your doorstep.</p>
+        </div>
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card reveal">
+                <div class="product-image p1"></div>
+                <div class="product-info">
+                    <div>
+                        <span class="product-category">Single Origin • Yirgacheffe</span>
+                        <h3 class="product-title">Floral Elegance Reserve</h3>
+                        <p style="font-size: 0.95rem; margin-bottom: 16px;">Notes of bright bergamot, delicate jasmine, and crisp citrus undertones.</p>
+                    </div>
+                    <div>
+                        <div class="product-price">$34.00</div>
+                        <a href="#" class="btn btn-primary" style="width: 100%;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card reveal">
+                <div class="product-image p2"></div>
+                <div class="product-info">
+                    <div>
+                        <span class="product-category">Single Origin • Sidamo</span>
+                        <h3 class="product-title">Highland Berry Nectar</h3>
+                        <p style="font-size: 0.95rem; margin-bottom: 16px;">Complex, velvety medium roast complete with a rich profile of dark berries and cacao sweetener.</p>
+                    </div>
+                    <div>
+                        <div class="product-price">$36.00</div>
+                        <a href="#" class="btn btn-primary" style="width: 100%;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card reveal">
+                <div class="product-image p3"></div>
+                <div class="product-info">
+                    <div>
+                        <span class="product-category">Limited Batch • Guji</span>
+                        <h3 class="product-title">Volcanic Honey Micro-lot</h3>
+                        <p style="font-size: 0.95rem; margin-bottom: 16px;">Rare natural process beans offering explicit tasting profiles of stone fruit, wild honey, and a silky body.</p>
+                    </div>
+                    <div>
+                        <div class="product-price">$42.00</div>
+                        <a href="#" class="btn btn-primary" style="width: 100%;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Why Choose Us Section -->
+    <section id="why-us" class="container">
+        <div class="section-header-center reveal">
+            <span class="section-tag">The Standard</span>
+            <h2 class="section-title">Designed for Connoisseurs</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <span class="feature-icon">01</span>
+                <h3 class="feature-title">Ethical Sourcing</h3>
+                <p>We work in direct trade partnerships with local smallholder farmers, ensuring equitable wages and community reinvestment.</p>
+            </div>
+            <div class="feature-card reveal">
+                <span class="feature-icon">02</span>
+                <h3 class="feature-title">Premium Quality</h3>
+                <p>Only Specialty Grade Arabica coffees pass our strict quality analysis controls before landing in your distribution cycle.</p>
+            </div>
+            <div class="feature-card reveal">
+                <span class="feature-icon">03</span>
+                <h3 class="feature-title">Authentic Origin</h3>
+                <p>100% traceable, single-origin offerings exclusively secured from Ethiopia’s premier distinct ecological regions.</p>
+            </div>
+            <div class="feature-card reveal">
+                <span class="feature-icon">04</span>
+                <h3 class="feature-title">Fresh Roasting</h3>
+                <p>Small-batch profile roasting engineered with Scandinavian minimalist approaches to magnify genuine terroir characteristics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Coffee Journey Section -->
+    <section id="journey">
+        <div class="container">
+            <div class="section-header-center reveal">
+                <span class="section-tag">Process Traceability</span>
+                <h2 class="section-title">The Path From Seed to Porcelain</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-number">I</div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Hand-Selected Harvesting</h3>
+                        <p style="color: rgba(255,255,255,0.7)">Our farmers cherry-pick exclusively ripe red cherries individually across highland forests, guaranteeing optimal sugar concentrations during fermentation stages.</p>
+                    </div>
+                    <div class="timeline-img j1"></div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-number">II</div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Elevated Raised-Bed Drying</h3>
+                        <p style="color: rgba(255,255,255,0.7)">Cherries dry naturally over African raised bamboo sunbeds. Continuous hourly raking enables gentle moisture loss adjustments across 14-21 days.</p>
+                    </div>
+                    <div class="timeline-img j2"></div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-number">III</div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Artisan Profile Roast</h3>
+                        <p style="color: rgba(255,255,255,0.7)">Using clean light-to-medium thermal air roasting, we stabilize volatile aromatics, capturing pristine historical flavors beautifully for precise modern extraction methods.</p>
+                    </div>
+                    <div class="timeline-img j3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Testimonials Section -->
+    <section id="testimonials" class="container">
+        <div class="section-header-center reveal">
+            <span class="section-tag">Refined Voices</span>
+            <h2 class="section-title">What Our Patrons Say</h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card reveal">
+                <span class="quote-icon">“</span>
+                <p class="testimonial-text">The Floral Elegance single-origin is absolute perfection. Its distinct jasmine aroma mimics pour-over bars in Tokyo. PA Coffee has captured pure elegance.</p>
+                <div class="testimonial-author">Alexander W. — London</div>
+            </div>
+            <div class="testimonial-card reveal">
+                <span class="quote-icon">“</span>
+                <p class="testimonial-text">Remarkable roast balance. You can taste the genuine clarity, clean processing methods, and pride of the Ethiopian highlands in every cup.</p>
+                <div class="testimonial-author">Elena R. — Zürich</div>
+            </div>
+            <div class="testimonial-card reveal">
+                <span class="quote-icon">“</span>
+                <p class="testimonial-text">Unmatched depth of flavor. Their micro-lots show an artisan's dedication. Fast logistics paired with flawless boutique packaging presentation.</p>
+                <div class="testimonial-author">Marcus K. — New York</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Contact Section -->
+    <section id="contact" class="container reveal">
+        <div class="contact-details">
+            <span class="section-tag">Connoisseur Concierge</span>
+            <h2 class="section-title" style="margin-bottom: 24px;">Let's Connect</h2>
+            <p style="margin-bottom: 40px;">Have questions about wholesale pricing, custom profiling, or our seasonal sourcing program? Reach out directly.</p>
+            
+            <div class="contact-item">
+                <div class="contact-label">Inquiries</div>
+                <a href="mailto:concierge@pacoffee.com" class="contact-value">concierge@pacoffee.com</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-label">Telephone</div>
+                <a href="tel:+251111223344" class="contact-value">+251 111 22 33 44</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-label">HQ Location</div>
+                <div class="contact-value" style="font-family: var(--font-sans); font-size: 1.1rem;">Bole Sub-City, Addis Ababa, Ethiopia</div>
+            </div>
+            
+            <a href="https://wa.me/251111223344" target="_blank" class="btn whatsapp-btn">
+                Connect via WhatsApp
+            </a>
+        </div>
+
+        <div class="contact-form-container">
+            <form action="#" onsubmit="event.preventDefault(); alert('Thank you for reaching out to PA Coffee.');">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="footer-logo">PA<span>.</span>COFFEE</a>
+                <p style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">Sourcing and celebrating the finest specialty micro-lots directly from Ethiopia's ancestral highlands.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="#">Yirgacheffe Reserve</a></li>
+                    <li><a href="#">Sidamo Nectar</a></li>
+                    <li><a href="#">Guji Micro-lot</a></li>
+                    <li><a href="#">Wholesale Program</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Heritage</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainable Trade</a></li>
+                    <li><a href="#">Roasting Philosophy</a></li>
+                    <li><a href="#">Journal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 PA Coffee. Crafted in Honor of Tradition.</div>
+            <div>Designed for Sophisticated Palates.</div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Apple-like Fade-in Scroll Animations -->
+    <script>
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const activeOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 80; // trigger point distance from bottom of viewport
+
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        // Trigger on load and on scroll
+        window.addEventListener('scroll', activeOnScroll);
+        window.addEventListener('load', activeOnScroll);
+    </script>
+</body>
+</html>
